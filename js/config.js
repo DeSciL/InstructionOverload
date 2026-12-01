@@ -82,9 +82,17 @@ const CONFIG = {
   MIN_LESEZEIT_S: 180,
 
   // ---------------------------------------------------------------
-  // Lesefertigkeit (SLS-Berlin): Zeitlimit in Sekunden
+  // Lesefertigkeit (SLS-Berlin), Werte gemäss Testbeschreibung
   // ---------------------------------------------------------------
-  SLS_ZEIT_S: 180,
+  SLS: {
+    TASTE_FALSCH: "c",      // rot (Standard im Original)
+    TASTE_RICHTIG: "v",     // grün (Standard im Original)
+    FIXATION_MS: 1500,      // Fixationskreuz vor jedem Satz
+    HINWEIS_MS: 7000,       // Übung: «Bitte schneller antworten!» nach 7 s
+    FEEDBACK_MS: 1000,      // Übung: Dauer der Rückmeldung
+    SCORE_FENSTER_S: 180,   // Score = richtige Antworten in 3 Min. reiner Lesezeit
+    MAX_DAUER_MIN: 10,      // Version «S»: Ende 10 Min. nach dem ersten Testsatz
+  },
 
   // ---------------------------------------------------------------
   // Word Span Task [[Parameter mit Berkowitz et al. (2022) abgleichen]]

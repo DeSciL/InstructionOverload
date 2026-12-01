@@ -19,7 +19,7 @@
      index.html?test=1&gruppe=5   -> Sequenzgruppe 5 erzwingen
    ===================================================================== */
 
-const STUDIEN_VERSION = "0.3";
+const STUDIEN_VERSION = "0.4";
 const URL_PARAMS = new URLSearchParams(window.location.search);
 // Läuft die Studie auf JATOS? (jatos.js wird nur dort bereitgestellt)
 const AUF_JATOS = typeof jatos !== "undefined";
@@ -252,37 +252,96 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
     });
   });
 
-  /* 5. Lesefertigkeit (SLS-Berlin), Zeitlimit */
-  let slsStart = null;
-  const slsRest = () => CONFIG.SLS_ZEIT_S * 1000 - (performance.now() - slsStart);
-  timeline.push({
-    type: jsPsychHtmlButtonResponse,
-    stimulus: `<div class="textseite">
-        <h2>Leseaufgabe</h2>
-        <p>Sie sehen gleich nacheinander einfache Sätze. Entscheiden Sie bei jedem Satz so schnell wie möglich,
-        ob er inhaltlich <strong>richtig</strong> oder <strong>falsch</strong> ist.</p>
-        <p>Sie haben dafür insgesamt ${Math.round(CONFIG.SLS_ZEIT_S / 60)} Minuten Zeit. Es ist normal, dass Sie
-        nicht alle Sätze schaffen.</p>
-      </div>`,
-    choices: ["Start"],
-    data: { aufgabe: "sls_intro" },
-    on_finish: () => { slsStart = performance.now(); },
+  /* 5. Lesefertigkeit (SLS-Berlin)
+     Nach Testbeschreibung: 10 Übungssätze mit Rückmeldung (Hinweis nach 7 s),
+     77 Testsätze in fester Reihenfolge, je 1500 ms Fixationskreuz, Antwort mit
+     den Tasten C (falsch) / V (richtig), keine Zeitbegrenzung pro Satz.
+     Score = richtig beurteilte Sätze innerhalb von 3 Minuten reiner Lesezeit
+     (ohne Fixationskreuz); das Zeitfenster wird nicht angekündigt und die
+     Aufgabe nicht unterbrochen. Version «S»: Ende 10 Min. nach dem ersten Testsatz. */
+  const sls = CONFIG.SLS;
+  const slsTasten = [sls.TASTE_FALSCH, sls.TASTE_RICHTIG];
+  const slsFix = (aufgabe) => ({
+    type: jsPsychHtmlKeyboardResponse,
+    stimulus: '<p class="ws-wort">+</p>',
+    choices: "NO_KEYS",
+    trial_duration: sls.FIXATION_MS,
+    data: { aufgabe: aufgabe + "_fixation" },
   });
-  TEXTE.sls_saetze.forEach((s, k) => {
+  const slsSatz = (s, k, uebung) => ({
+    type: jsPsychHtmlKeyboardResponse,
+    stimulus: `<p class="sls-satz">${s.satz}</p><p id="sls-hinweis" class="sls-hinweis"></p>${TEXTE.sls_tasten()}`,
+    choices: slsTasten,
+    data: { aufgabe: uebung ? "sls_uebung" : "sls", item: k + 1, korrekt_loesung: s.korrekt ? "richtig" : "falsch" },
+    on_load: uebung ? () => {
+      const timer = setTimeout(() => {
+        const h = document.getElementById("sls-hinweis");
+        if (h) h.textContent = "Bitte schneller antworten!";
+      }, sls.HINWEIS_MS);
+      slsHinweisTimer = timer;
+    } : undefined,
+    on_finish: (d) => {
+      clearTimeout(slsHinweisTimer);
+      d.antwort = d.response === sls.TASTE_RICHTIG ? "richtig" : "falsch";
+      d.richtig = d.antwort === d.korrekt_loesung;
+      if (!uebung) {
+        slsLesezeit += d.rt;
+        d.lesezeit_kumuliert_ms = slsLesezeit;
+        d.im_score_fenster = slsLesezeit <= sls.SCORE_FENSTER_S * 1000;
+      }
+    },
+  });
+  let slsHinweisTimer = null;
+  let slsLesezeit = 0;
+  let slsTestStart = null;
+
+  timeline.push({
+    type: jsPsychHtmlKeyboardResponse,
+    stimulus: TEXTE.sls_instruktion,
+    choices: [" "],
+    data: { aufgabe: "sls_intro" },
+  });
+  SLS.uebung.forEach((s, k) => {
+    timeline.push(slsFix("sls_uebung"));
+    timeline.push(slsSatz(s, k, true));
     timeline.push({
-      timeline: [{
-        type: jsPsychHtmlButtonResponse,
-        stimulus: `<p class="sls-satz">${s.satz}</p>`,
-        choices: ["richtig", "falsch"],
-        trial_duration: () => Math.max(slsRest(), 1),
-        data: { aufgabe: "sls", item: k + 1, korrekt_loesung: s.korrekt },
-        on_finish: (d) => {
-          d.antwort = d.response === null ? null : ["richtig", "falsch"][d.response];
-          d.richtig = d.antwort === s.korrekt;
-        },
-      }],
-      conditional_function: () => slsRest() > 0,
+      type: jsPsychHtmlKeyboardResponse,
+      stimulus: () => {
+        const r = jsPsych.data.get().filter({ aufgabe: "sls_uebung" }).last(1).values()[0];
+        return r && r.richtig
+          ? '<p class="sls-feedback gut">Richtig!</p>'
+          : `<p class="sls-feedback schlecht">Leider falsch. Dieser Satz ist ${s.korrekt ? "richtig" : "falsch"}.</p>`;
+      },
+      choices: "NO_KEYS",
+      trial_duration: sls.FEEDBACK_MS,
+      data: { aufgabe: "sls_uebung_feedback" },
     });
+  });
+  timeline.push({
+    type: jsPsychHtmlKeyboardResponse,
+    stimulus: TEXTE.sls_start,
+    choices: [" "],
+    data: { aufgabe: "sls_start" },
+    on_finish: () => { slsTestStart = performance.now(); },
+  });
+  SLS.test.forEach((s, k) => {
+    timeline.push({
+      timeline: [slsFix("sls"), slsSatz(s, k, false)],
+      conditional_function: () => performance.now() - slsTestStart < sls.MAX_DAUER_MIN * 60000,
+    });
+  });
+  timeline.push({
+    type: jsPsychCallFunction,
+    func: () => {
+      const t = jsPsych.data.get().filter({ aufgabe: "sls" }).values();
+      return {
+        sls_score: t.filter((d) => d.im_score_fenster && d.richtig).length,
+        sls_falsch_im_fenster: t.filter((d) => d.im_score_fenster && !d.richtig).length,
+        sls_bearbeitet: t.length,
+      };
+    },
+    data: { aufgabe: "sls_auswertung", sls_quelle: SLS.quelle },
+    on_finish: (d) => Object.assign(d, d.value),
   });
 
   /* 6. Word Span Task */

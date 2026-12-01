@@ -242,18 +242,36 @@ TEXTE.kommentar = `
 </div>`;
 
 /* ---------------------------------------------------------------------
-   Lesefertigkeit SLS-Berlin (Ethikantrag A2.8)
-   [[Originalsätze erst nach Klärung der Nutzungsrechte einfügen.]]
-   Die Sätze unten sind nur Platzhalter, damit der Ablauf testbar ist.
+   Lesefertigkeit SLS-Berlin: Sätze in js/sls_saetze_beispiel.js bzw. js/sls_saetze.js
+   Ablauf nach Testbeschreibung (Lüdtke et al., 2019; SLS-Berlin.pdf der FU Berlin).
+   [[Die Originalinstruktion ist nicht veröffentlicht; Text bei Erhalt des Tests abgleichen.]]
    --------------------------------------------------------------------- */
-TEXTE.sls_saetze = [
-  { satz: "[[Platzhalter]] Ein Apfel ist eine Frucht.", korrekt: "richtig" },
-  { satz: "[[Platzhalter]] Fische leben auf Bäumen.", korrekt: "falsch" },
-  { satz: "[[Platzhalter]] Im Winter ist es meistens kälter als im Sommer.", korrekt: "richtig" },
-  { satz: "[[Platzhalter]] Ein Stuhl kann fliegen.", korrekt: "falsch" },
-  { satz: "[[Platzhalter]] Mit einem Schlüssel kann man eine Tür öffnen.", korrekt: "richtig" },
-  { satz: "[[Platzhalter]] Schnee ist meistens schwarz.", korrekt: "falsch" },
-];
+TEXTE.sls_tasten = () => `<p class="sls-tasten">
+  <span class="taste rot">${CONFIG.SLS.TASTE_FALSCH.toUpperCase()}</span> = falsch
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <span class="taste gruen">${CONFIG.SLS.TASTE_RICHTIG.toUpperCase()}</span> = richtig</p>`;
+
+TEXTE.sls_instruktion = () => `
+<div class="textseite">
+  <h2>Leseaufgabe</h2>
+  <p>Sie sehen gleich nacheinander einzelne Sätze. Entscheiden Sie bei jedem Satz, ob er
+  <strong>richtig</strong> (sinnvoll) oder <strong>falsch</strong> (unsinnig) ist.</p>
+  <p>Legen Sie dafür bitte den linken Zeige- und Mittelfinger auf die Tasten
+  <strong>${CONFIG.SLS.TASTE_FALSCH.toUpperCase()}</strong> und <strong>${CONFIG.SLS.TASTE_RICHTIG.toUpperCase()}</strong>:</p>
+  ${TEXTE.sls_tasten()}
+  <p>Antworten Sie so schnell und so genau wie möglich. Vor jedem Satz erscheint kurz ein Kreuz in der Mitte des
+  Bildschirms.</p>
+  <p>Zuerst folgen einige Übungssätze. Bei diesen erhalten Sie eine Rückmeldung.</p>
+  <p class="hinweis">Drücken Sie die Leertaste, um mit der Übung zu beginnen.</p>
+</div>`;
+
+TEXTE.sls_start = `
+<div class="textseite">
+  <h2>Die Übung ist beendet</h2>
+  <p>Jetzt beginnt die eigentliche Aufgabe. Ab jetzt erhalten Sie keine Rückmeldung mehr.</p>
+  <p>Antworten Sie weiterhin so schnell und so genau wie möglich.</p>
+  <p class="hinweis">Drücken Sie die Leertaste, um zu beginnen.</p>
+</div>`;
 
 /* ---------------------------------------------------------------------
    Word Span Task (Ethikantrag A2.7) – Wortmaterial

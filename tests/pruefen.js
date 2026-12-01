@@ -4,12 +4,12 @@ const fs = require("fs");
 const vm = require("vm");
 const path = require("path");
 
-const ctx = { console, performance, URLSearchParams, Math, window: { location: { search: "?test=1" }, __KEIN_AUTOSTART__: true } };
+const ctx = { console, performance, setTimeout, clearTimeout, URLSearchParams, Math, window: { location: { search: "?test=1" }, __KEIN_AUTOSTART__: true } };
 ctx.window.window = ctx.window;
 for (const n of ["jsPsychBrowserCheck", "jsPsychSurveyHtmlForm", "jsPsychSurveyMultiChoice", "jsPsychHtmlButtonResponse",
   "jsPsychSurveyLikert", "jsPsychHtmlKeyboardResponse", "jsPsychPipe", "jsPsychCallFunction"]) ctx[n] = { name: n };
 vm.createContext(ctx);
-const src = ["config.js", "anleitungen.js", "texte.js", "experiment.js"]
+const src = ["config.js", "anleitungen.js", "texte.js", "sls_saetze_beispiel.js", "experiment.js"]
   .map((f) => fs.readFileSync(path.join(__dirname, "..", "js", f), "utf8")).join("\n")
   .replace(/^const (\w+) =/gm, "var $1 =");
 vm.runInContext(src + "\nthis.CONFIG=CONFIG; this.ablaufErstellen=ablaufErstellen; this.TEXTE=TEXTE;", ctx);
@@ -66,7 +66,8 @@ function laufen(knoten) {
       d.response = k.data.aufgabe === "person" ? { alter: String(testAlter), geschlecht: "divers", wohnland: "anderes", wohnland_andere: " Italien ", muttersprache: "Deutsch" }
         : k.data.aufgabe === "wordspan" ? { antwort: (k.data.listenlaenge >= falschAb ? "xx" : k.data.liste) } : {};
     } else if (t === "jsPsychHtmlButtonResponse") { if (k.data.aufgabe === "lesen") pruefe(k.on_load && k.data.min_lesezeit_s === 180, "Mindestlesezeit fehlt"); ev(k.stimulus); ev(k.trial_duration); d.response = 0; }
-    else if (t === "jsPsychHtmlKeyboardResponse") ev(k.stimulus);
+    else if (t === "jsPsychHtmlKeyboardResponse") { ev(k.stimulus); if (k.data.aufgabe === "sls" || k.data.aufgabe === "sls_uebung") { d.response = "v"; d.rt = 50000; } }
+    else if (t === "jsPsychCallFunction") { d.value = k.func(); }
     else if (t === "jsPsychSurveyLikert") {
       const qs = ev(k.questions); d.response = {};
       qs.forEach((q) => { const ak = ctx.TEXTE.aufmerksamkeit.find((a) => a.name === q.name); d.response[q.name] = ak ? ak.erwartet : 1; });
@@ -98,7 +99,11 @@ for (let g = 1; g <= 8; g++) {
   pruefe(daten[0].aufgabe === "willkommen" && daten.some((d) => d.aufgabe === "kommentar"), `Gruppe ${g}: Begrüssung/Kommentar`);
   const woerter = daten.filter((d) => d.aufgabe === "wordspan").flatMap((d) => d.liste.split(" "));
   pruefe(new Set(woerter).size === woerter.length && !woerter.includes(""), `Gruppe ${g}: Wörter doppelt/zu wenige`);
-  pruefe(daten.filter((d) => d.aufgabe === "sls").length === ctx.TEXTE.sls_saetze.length, `Gruppe ${g}: SLS`);
+  pruefe(daten.filter((d) => d.aufgabe === "sls").length === ctx.SLS.test.length, `Gruppe ${g}: SLS`);
+  pruefe(daten.filter((d) => d.aufgabe === "sls_uebung").length === ctx.SLS.uebung.length, `Gruppe ${g}: SLS-Übung`);
+  const slsA = daten.find((d) => d.aufgabe === "sls_auswertung");
+  // je 50 s Lesezeit: Sätze 1–3 im 3-Min-Fenster; davon «richtig» (Taste V) korrekt bei Satz 1 -> Score 1
+  pruefe(slsA && slsA.sls_score === 1 && slsA.sls_falsch_im_fenster === 2 && slsA.sls_bearbeitet === 6, `Gruppe ${g}: SLS-Score ${JSON.stringify(slsA)}`);
   pruefe(daten.filter((d) => d.aufgabe === "verstaendnisfragen").every((d) => d.vf_anzahl === 2 && d.vf_richtig === ({ '11': 1, '17': 1, '19': 0 })[d.spiel]), `Gruppe ${g}: VF`);
 }
 // Reihenfolge wird gemischt

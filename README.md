@@ -10,7 +10,7 @@ Aufbau und Texte folgen dem Ethikantrag. Offene Stellen sind mit `[[doppelten ec
 2. Studieninformation und Einverständnis (Ethikantrag A1.3)
 3. Angaben zur Person (Alter, Geschlecht, Wohnland, Muttersprache; unter 18 Jahren: Abbruch ohne Speicherung) und drei Fragen zur Brettspielaffinität
 4. Drei Spielanleitungen. Nach jeder: Verständlichkeit (10 Items, zufällige Reihenfolge), Cognitive Load Questionnaire (14 Items, Krieglstein et al., 2023), Verständnisfragen
-5. Lesefertigkeit (SLS-Berlin, 3 Minuten)
+5. Lesefertigkeit (SLS-Berlin nach Testbeschreibung: 10 Übungssätze mit Rückmeldung, 77 Testsätze, Tasten C/V, Score = richtige Sätze in 3 Min. reiner Lesezeit)
 6. Arbeitsgedächtnis (Word Span Task: Übung, dann Listen mit 3–7 Wörtern; Abbruch, wenn beide Listen einer Länge falsch sind)
 6b. Offene Frage «Möchten Sie uns noch etwas mitteilen?» (freiwillig)
 7. Speichern der Daten, Abschlussseite mit Link zum separaten Verlosungsformular
@@ -22,6 +22,12 @@ Die Zuteilung erfolgt über ein Youden Square mit 8 Sequenzgruppen (`js/config.j
 Jedes der drei Spiele erhält die Bedingung aus seiner Spalte im Youden Square. Die Lesereihenfolge der drei Spiele wird pro Person zufällig gemischt (`REIHENFOLGE_ZUFAELLIG`); die Position steht in der Spalte `position`.
 
 **Provisorisch:** Für Kommissar Nebelschleier (17), Karawanenbasar (19) und Kräuterhof (11) gibt es erst eine Version, die für alle 8 Bedingungen verwendet wird.
+
+## SLS-Berlin: Originalsätze
+
+Die Sätze des SLS-Berlin werden von den Autorinnen passwortgeschützt abgegeben (jana.luedtke@fu-berlin.de) und
+gehören nicht in dieses öffentliche Repository. Anleitung: siehe Kopf von `js/sls_saetze_beispiel.js`.
+Die Datei mit den Originalsätzen heisst `js/sls_saetze.js`, steht in `.gitignore` und wird nur auf JATOS hochgeladen.
 
 ## Testen
 
@@ -80,5 +86,6 @@ Achtung: jsPsych speichert Skalenantworten ab 0. Auf der 5er-Skala ist «1» als
 | `ak_name`, `ak_antwort`, `ak_bestanden` | Aufmerksamkeitscheck (je einer pro Spiel: Spiel 1 und 3 im CLQ, Spiel 2 in der Verständlichkeit) |
 | `kommentar` | Antwort auf die offene Frage am Schluss |
 | `vf_richtig`, `vf_anzahl` | richtig beantwortete Verständnisfragen |
-| `richtig` (sls) | Satz richtig beurteilt; nicht bearbeitete Sätze fehlen |
+| `richtig`, `im_score_fenster` (sls) | Satz richtig beurteilt; innerhalb der ersten 3 Minuten reiner Lesezeit |
+| `sls_score` (Zeile `sls_auswertung`) | SLS-Berlin-Score; `sls_quelle = beispiel` heisst: nur Platzhaltersätze |
 | `richtig_in_position`, `alles_richtig` (wordspan) | Word-Span-Auswertung; `uebung = true` beim Übungsdurchgang |
