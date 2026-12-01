@@ -70,24 +70,24 @@ TEXTE.einverstaendnis = () => `
   <h3>Gibt es eine Entschädigung?</h3>
   <p>Unter allen Teilnehmenden verlosen wir ${CONFIG.VERLOSUNG_TEXT}. Die Teilnahme an der Verlosung ist freiwillig
   und erfolgt über ein separates Formular, in dem Sie Ihre E-Mail-Adresse angeben. Voraussetzung ist, dass Sie die
-  Studie vollständig abschliessen. Die Ziehung erfolgt bis ${CONFIG.ZIEHUNG_BIS}; die Gewinner:innen werden per
-  E-Mail benachrichtigt.</p>
+  Studie vollständig abschliessen. Die Ziehung erfolgt nach Ende der Datenerhebung am ${CONFIG.ZIEHUNG_BIS};
+  die Gewinner:innen werden per E-Mail benachrichtigt.</p>
 
   <h3>Welche Daten werden erhoben und wie werden sie verwendet?</h3>
   <p><strong>Studiendaten:</strong> Wir erheben anonym Ihr Alter, Ihr Geschlecht, Ihr Wohnland, Ihre
   Muttersprache und Ihre Brettspielerfahrung sowie Ihre Antworten zu den Anleitungen und Ihre Ergebnisse in der Lese- und
   Gedächtnisaufgabe (einschliesslich Bearbeitungszeiten). Wir nutzen sie, um den Einfluss der Gestaltung auf das
-  Verständnis zu untersuchen. Die Daten werden verschlüsselt und passwortgeschützt an der ETH Zürich gespeichert.
-  Zugriff haben nur die Projektmitglieder sowie, zu Kontrollzwecken und unter strikter Vertraulichkeit, die
+  Verständnis zu untersuchen. Die Daten werden auf einem Server des Decision Science Laboratory (DeSciL) der ETH
+  Zürich gespeichert und zur Auswertung auf passwortgeschützten Computern aufbewahrt. Zugriff haben nur
+  Mitarbeitende des DeSciL und der Studie sowie, zu Kontrollzwecken und unter strikter Vertraulichkeit, die
   Ethikkommission der ETH Zürich.</p>
   <p>Die Ergebnisse werden in einer Bachelorarbeit und gegebenenfalls in einer wissenschaftlichen Fachzeitschrift
   veröffentlicht. Die anonymen Daten können zudem in einer Forschungsdatenbank zur Weiterverwendung
   veröffentlicht werden. Daten und Resultate werden nicht exklusiv mit Dritten geteilt.</p>
-  <p><strong>E-Mail-Adresse (freiwillig):</strong> Für die Verlosung oder den Erhalt der Studienergebnisse geben Sie
-  Ihre E-Mail-Adresse in einem separaten Formular an. Es ist technisch von der Studie getrennt, sodass Ihre Adresse
-  nicht mit Ihren Studiendaten verknüpft werden kann. Wir verwenden sie nur für die Verlosung bzw. den
-  Ergebnisversand, geben sie nicht weiter und löschen sie spätestens am ${CONFIG.LOESCHUNG_BIS}. Zugriff hat nur
-  die Kontaktperson.</p>
+  <p><strong>E-Mail-Adresse (freiwillig):</strong> Für die Verlosung geben Sie Ihre E-Mail-Adresse in einem
+  separaten Formular an. Es ist technisch von der Studie getrennt, sodass Ihre Adresse nicht mit Ihren Studiendaten
+  verknüpft werden kann. Wir verwenden sie ausschliesslich, um die Gewinner:innen zu kontaktieren, geben sie nicht
+  weiter und löschen alle Adressen, sobald die Gewinner:innen ermittelt sind. Zugriff hat nur die Kontaktperson.</p>
 
   <h3>Einverständniserklärung</h3>
   <p>Mit dem Aktivieren des Kontrollkästchens und dem Klick auf «Weiter» bestätigen Sie:</p>
@@ -295,12 +295,12 @@ TEXTE.abschluss = () => `
   <h2>Vielen Dank für Ihre Teilnahme!</h2>
   <p>Ihre Antworten wurden gespeichert.</p>
   <p>In dieser Studie haben wir untersucht, ob drei Gestaltungsmerkmale von Spielanleitungen das Verstehen
-  erleichtern: eine zusammenhängende (kohärente) Satzstruktur, Beispiele zu Spielzügen sowie Bilder und Icons,
+  erleichtern: eine zusammenhängende (kohärente) Satzstruktur, Beispiele zu Spielzügen sowie Icons,
   die den Text unterstützen. Die Anleitungen, die Sie gelesen haben, unterschieden sich in diesen Merkmalen.</p>
   <p>Bei Fragen erreichen Sie uns unter ${CONFIG.KONTAKT_EMAIL}.</p>
   ${CONFIG.VERLOSUNG_URL
-    ? `<p><strong>Verlosung und Ergebnisse:</strong> Wenn Sie an der Verlosung teilnehmen oder die Ergebnisse
-       erhalten möchten, öffnen Sie bitte das separate Formular. Es ist nicht mit Ihren Antworten verknüpft.</p>
+    ? `<p><strong>Verlosung:</strong> Wenn Sie an der Verlosung von ${CONFIG.VERLOSUNG_TEXT} teilnehmen möchten,
+       öffnen Sie bitte das separate Formular. Es ist nicht mit Ihren Antworten verknüpft.</p>
        <p><a class="jspsych-btn" href="${CONFIG.VERLOSUNG_URL}" target="_blank" rel="noopener">Zum Formular für die Verlosung</a></p>`
     : `<p class="hinweis">[[Link zum Verlosungsformular in config.js bei VERLOSUNG_URL eintragen.]]</p>`}
   <p>Sie können dieses Fenster jetzt schliessen.</p>
