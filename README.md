@@ -19,7 +19,7 @@ Aufbau und Texte folgen dem Ethikantrag. Offene Stellen sind mit `[[doppelten ec
 
 2 × 2 × 2 (Kohärenz × Beispiel × Bild), jede Person liest 3 der 8 Bedingungen.
 Die Zuteilung erfolgt über ein Youden Square mit 8 Sequenzgruppen (`js/config.js`, `YOUDEN`).
-Jedes der drei Spiele erhält die Bedingung aus seiner Spalte im Youden Square. Die Lesereihenfolge der drei Spiele wird pro Person zufällig gemischt (`REIHENFOLGE_ZUFAELLIG`); die Position steht in der Spalte `position`.
+Jede Person liest alle drei Spiele, jedes in einer anderen Bedingung. Zuteilung und Reihenfolge folgen dem Youden Square: Spalte 1–3 = Position 1–3 = Spiel 1–3 (`SPIELE` in `js/config.js`). Jede Bedingung kommt damit bei jedem Spiel und an jeder Position gleich oft vor. (`REIHENFOLGE_ZUFAELLIG: true` würde die Spielreihenfolge stattdessen mischen.)
 
 **Provisorisch:** Für Kommissar Nebelschleier (17), Karawanenbasar (19) und Kräuterhof (11) gibt es erst eine Version, die für alle 8 Bedingungen verwendet wird.
 

@@ -109,7 +109,7 @@ for (let g = 1; g <= 8; g++) {
 // Reihenfolge wird gemischt
 const reihen = new Set();
 for (let n = 0; n < 60; n++) { daten.length = 0; laufen(ctx.ablaufErstellen(fake, 1, "test")); reihen.add(daten.filter((d) => d.aufgabe === "lesen").map((d) => d.spiel).join()); }
-pruefe(reihen.size === 6, `Reihenfolge nicht zufällig (${reihen.size} von 6 Reihenfolgen)`);
+pruefe(CONFIG.REIHENFOLGE_ZUFAELLIG ? reihen.size === 6 : (reihen.size === 1 && [...reihen][0] === CONFIG.SPIELE.join()), `Reihenfolge falsch (${[...reihen].join(" | ")})`);
 
 // Unter 18: Abbruch
 testAlter = 17; daten.length = 0;

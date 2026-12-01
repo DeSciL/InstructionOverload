@@ -39,7 +39,7 @@ const CONFIG = {
   // REIHENFOLGE_ZUFAELLIG wird nur die Lesereihenfolge pro Person gemischt.
   // ---------------------------------------------------------------
   SPIELE: ["17", "19", "11"],
-  REIHENFOLGE_ZUFAELLIG: true,
+  REIHENFOLGE_ZUFAELLIG: false, // false = Reihenfolge nach Youden Square (Ethikantrag)
 
   // ---------------------------------------------------------------
   // Die 8 Bedingungen des 2 × 2 × 2-Designs (aus der Poweranalyse)
