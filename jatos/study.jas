@@ -28,7 +28,7 @@
       "maxActiveMembers" : null,
       "maxTotalMembers" : null,
       "maxTotalWorkers" : null,
-      "allowedWorkerTypes" : [ "Jatos", "PersonalSingle", "PersonalMultiple", "GeneralSingle", "GeneralMultiple" ],
+      "allowedWorkerTypes" : [ "Jatos", "PersonalSingle", "PersonalMultiple", "GeneralSingle" ],
       "comments" : null,
       "jsonData" : null
     } ]
