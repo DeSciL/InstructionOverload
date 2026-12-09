@@ -1,0 +1,36 @@
+{
+  "version" : "3",
+  "data" : {
+    "uuid" : "404392fc-51b6-4c7f-a91c-68930df6a92e",
+    "title" : "Spielregeln ohne Overload",
+    "description" : "Online-Studie zur Bachelorarbeit von Lilian Sigrist (ZHAW), betreut von Dr. Christian Thurn (ETH Zürich). jsPsych 8.",
+    "groupStudy" : false,
+    "linearStudy" : false,
+    "allowPreview" : false,
+    "dirName" : "instructionoverload",
+    "comments" : "Erstellt mit jatos/jzip_erstellen.py aus dem Repository.",
+    "jsonData" : null,
+    "endRedirectUrl" : "",
+    "studyEntryMsg" : null,
+    "componentList" : [ {
+      "uuid" : "5e3f4b10-b2b3-4ca7-a29f-9e11401f9777",
+      "title" : "Studie",
+      "htmlFilePath" : "index.html",
+      "reloadable" : false,
+      "active" : true,
+      "comments" : "",
+      "jsonData" : null
+    } ],
+    "batchList" : [ {
+      "uuid" : "c4beea7c-cb5b-4fc2-930f-d090f7d8bf6a",
+      "title" : "Default",
+      "active" : true,
+      "maxActiveMembers" : null,
+      "maxTotalMembers" : null,
+      "maxTotalWorkers" : null,
+      "allowedWorkerTypes" : [ "Jatos", "PersonalSingle", "PersonalMultiple", "GeneralSingle", "GeneralMultiple" ],
+      "comments" : null,
+      "jsonData" : null
+    } ]
+  }
+}

@@ -56,6 +56,11 @@ JATOS importieren bzw. hochladen, `index.html` als Startseite der Komponente wä
 automatisch, speichert die Daten am Ende als CSV in JATOS und markiert die Teilnahme als abgeschlossen.
 Die Sequenzgruppe wird auf JATOS zufällig zugeteilt (Spalte `gruppe`).
 
+Importdatei für JATOS: `python jatos/jzip_erstellen.py` erstellt `dist/instructionoverload.jzip`
+(in JATOS «Import study»). Die Studien-UUID in `jatos/study.jas` bleibt gleich; ein erneuter Import aktualisiert
+deshalb dieselbe Studie, die Resultate bleiben erhalten. Liegt `js/sls_saetze.js` im Ordner, ist sie in der .jzip
+enthalten: die .jzip dann nicht weitergeben.
+
 **Alternative ausserhalb von JATOS: DataPipe.** Dann die DataPipe-Experiment-ID in `js/config.js` eintragen
 (OSF-Projekt privat, Speicherort Deutschland; unter «Condition assignment» 8 Bedingungen einstellen).
 

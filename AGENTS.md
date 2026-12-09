@@ -28,6 +28,7 @@ unless the content is provided.
 | `js/sls_saetze_beispiel.js` | Placeholder SLS sentences |
 | `anleitungen/` | Instruction images (see `anleitungen/README.md`) |
 | `tests/pruefen.js` | Self-test without a browser |
+| `jatos/` | `study.jas` (JATOS study properties, fixed UUIDs: never change them) and `jzip_erstellen.py` (builds `dist/instructionoverload.jzip`) |
 
 Plain browser scripts, no build step, no bundler, no npm dependencies. Load order in `index.html` matters: each file
 defines top-level globals (`CONFIG`, `ANLEITUNGEN`, `VERSTAENDNISFRAGEN`, `TEXTE`, `SLS`) used by `experiment.js`.
