@@ -74,4 +74,5 @@ texts, items or config can require updating `tests/pruefen.js` too. If you add a
 to the stub list there.
 
 In the browser: `index.html?test=1` (test mode, CSV download at the end), `&gruppe=N` for a specific sequence group,
-`&schnell=1` to skip the 3-minute minimum reading time.
+`&schnell=1` to skip the 3-minute minimum reading time. `?debug=1` (also on a JATOS link, read via
+`jatos.urlQueryParameters`) skips the reading time but saves normally, flagged with `debug = true`.

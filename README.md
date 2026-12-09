@@ -37,6 +37,9 @@ heruntergeladen werden. Oben erscheint ein blauer Balken mit der Gruppe.
 - `…/index.html?test=1` – Testmodus (auch wenn DataPipe schon eingerichtet ist)
 - `…/index.html?test=1&gruppe=5` – eine bestimmte Sequenzgruppe testen
 - `…/index.html?test=1&schnell=1` – ohne die Mindestlesezeit von 3 Minuten pro Anleitung
+- `…/index.html?debug=1` bzw. auf JATOS `…/publix/CODE?debug=1` – **Debug-Modus**: ohne Mindestlesezeit, Daten werden
+  aber normal gespeichert (Spalte `debug = true`, diese Durchgänge vor der Auswertung entfernen). Kombinierbar mit
+  `&gruppe=N`.
 
 Technischer Selbsttest (für Claude): `node tests/pruefen.js`
 
@@ -82,6 +85,7 @@ Achtung: jsPsych speichert Skalenantworten ab 0. Auf der 5er-Skala ist «1» als
 | Spalte | Bedeutung |
 |---|---|
 | `teilnahme_id` | zufällige ID (auch Dateiname bei DataPipe) |
+| `testmodus`, `debug` | Test- bzw. Debug-Durchgang (nicht auswerten) |
 | `gruppe`, `gruppe_quelle` | Sequenzgruppe 1–8 und wie sie zugeteilt wurde (datapipe / zufall / url) |
 | `aufgabe` | Art des Trials (z. B. `lesen`, `verstaendlichkeit`, `cognitive_load`, `verstaendnisfragen`, `sls`, `wordspan`) |
 | `alter`, `geschlecht`, `wohnland`, `muttersprache` | Angaben zur Person (in der Zeile `aufgabe = person`) |

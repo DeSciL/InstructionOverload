@@ -76,7 +76,7 @@ const CONFIG = {
   // ---------------------------------------------------------------
   // Mindestlesezeit pro Anleitung in Sekunden: Der «Weiter»-Button ist
   // vorher deaktiviert (ohne sichtbaren Countdown).
-  // Zum Testen ohne Warten: index.html?test=1&schnell=1
+  // Zum Testen ohne Warten: index.html?debug=1 (auch auf JATOS: …/publix/CODE?debug=1)
   // ---------------------------------------------------------------
   MIN_LESEZEIT_S: 180,
 

@@ -19,13 +19,30 @@
      index.html?test=1&gruppe=5   -> Sequenzgruppe 5 erzwingen
    ===================================================================== */
 
-const STUDIEN_VERSION = "0.6";
+const STUDIEN_VERSION = "0.7";
 const URL_PARAMS = new URLSearchParams(window.location.search);
 // Läuft die Studie auf JATOS? (jatos.js wird nur dort bereitgestellt)
 const AUF_JATOS = typeof jatos !== "undefined";
 const TESTMODUS = URL_PARAMS.get("test") === "1" || (!AUF_JATOS && !CONFIG.DATAPIPE_ID);
-// Mindestlesezeit; im Testmodus mit &schnell=1 abschaltbar
-const MIN_LESEZEIT_MS = (TESTMODUS && URL_PARAMS.get("schnell") === "1") ? 0 : CONFIG.MIN_LESEZEIT_S * 1000;
+
+/** Liest einen URL-Parameter. Auf JATOS stehen die Parameter des Studienlinks
+    (z. B. …/publix/CODE?debug=1) in jatos.urlQueryParameters. */
+function urlParameter(name) {
+  if (URL_PARAMS.has(name)) return URL_PARAMS.get(name);
+  const jp = AUF_JATOS ? jatos.urlQueryParameters : null;
+  return jp && jp[name] !== undefined ? String(jp[name]) : null;
+}
+
+// Debug-Modus (?debug=1): keine Mindestlesezeit, Daten werden trotzdem gespeichert
+// (Spalte debug = true, damit diese Durchgänge später entfernt werden können).
+// Wird in modusBestimmen() gesetzt, weil die JATOS-Parameter erst nach jatos.onLoad bereitstehen.
+let DEBUG = false;
+let MIN_LESEZEIT_MS = CONFIG.MIN_LESEZEIT_S * 1000;
+function modusBestimmen() {
+  DEBUG = urlParameter("debug") === "1";
+  const ohneLesezeit = DEBUG || (TESTMODUS && urlParameter("schnell") === "1");
+  MIN_LESEZEIT_MS = ohneLesezeit ? 0 : CONFIG.MIN_LESEZEIT_S * 1000;
+}
 
 /* ---------------- Hilfsfunktionen ---------------- */
 
@@ -51,7 +68,7 @@ function normalisieren(wort) {
 
 /** Bestimmt die Sequenzgruppe (1–8). */
 async function gruppeBestimmen() {
-  const ausUrl = parseInt(URL_PARAMS.get("gruppe"), 10);
+  const ausUrl = parseInt(urlParameter("gruppe"), 10);
   if (ausUrl >= 1 && ausUrl <= 8) return { gruppe: ausUrl, quelle: "url" };
 
   // Ausgeglichene Zuteilung über DataPipe (dort 8 Bedingungen einstellen)
@@ -473,6 +490,7 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
 /* ---------------- Start ---------------- */
 
 async function studieStarten() {
+  modusBestimmen();
   const jsPsych = initJsPsych({
     show_progress_bar: true,
     auto_update_progress_bar: true,
@@ -489,13 +507,16 @@ async function studieStarten() {
     gruppe_quelle: quelle,
     spiele_reihenfolge: CONFIG.SPIELE.join("-"),
     testmodus: TESTMODUS,
+    debug: DEBUG,
     plattform: AUF_JATOS ? "jatos" : (CONFIG.DATAPIPE_ID ? "datapipe" : "test"),
     studien_version: STUDIEN_VERSION,
   });
 
-  if (TESTMODUS) {
-    document.body.insertAdjacentHTML("afterbegin",
-      `<div class="testbanner">TESTMODUS · Gruppe ${gruppe} · Daten werden nicht gespeichert</div>`);
+  if (TESTMODUS || DEBUG) {
+    const teile = [TESTMODUS ? "TESTMODUS" : "DEBUG", `Gruppe ${gruppe}`];
+    if (MIN_LESEZEIT_MS === 0) teile.push("ohne Mindestlesezeit");
+    teile.push(TESTMODUS ? "Daten werden nicht gespeichert" : "Daten werden gespeichert (debug = true)");
+    document.body.insertAdjacentHTML("afterbegin", `<div class="testbanner">${teile.join(" · ")}</div>`);
   }
 
   jsPsych.run(ablaufErstellen(jsPsych, gruppe, teilnahmeId));

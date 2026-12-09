@@ -122,5 +122,12 @@ falschAb = 5; daten.length = 0;
 laufen(ctx.ablaufErstellen(fake, 1, "test"));
 const wsA = daten.filter((d) => d.aufgabe === "wordspan" && !d.uebung).map((d) => d.listenlaenge).join();
 pruefe(wsA === "3,3,4,4,5,5", `Abbruchregel greift nicht richtig (${wsA})`);
+// Debug-Modus: keine Mindestlesezeit
+ctx.URL_PARAMS.set("debug", "1");
+vm.runInContext("modusBestimmen()", ctx);
+const flach = (knoten) => knoten.flatMap((k) => (k.timeline ? flach(k.timeline) : [k]));
+const lesenDebug = flach(ctx.ablaufErstellen(fake, 1, "test")).filter((k) => k.data && k.data.aufgabe === "lesen");
+pruefe(vm.runInContext("DEBUG", ctx) === true && lesenDebug.length === 3 && lesenDebug.every((k) => k.data.min_lesezeit_s === 0), "Debug-Modus setzt Mindestlesezeit nicht auf 0");
+
 console.log(fehler ? `${fehler} Fehler` : "Alles in Ordnung: Youden-Square und Ablauf für alle 8 Gruppen geprüft.");
 process.exit(fehler ? 1 : 0);
